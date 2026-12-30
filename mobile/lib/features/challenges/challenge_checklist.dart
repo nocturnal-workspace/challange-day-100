@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ChallengeChecklist extends StatefulWidget {
   const ChallengeChecklist({super.key});
