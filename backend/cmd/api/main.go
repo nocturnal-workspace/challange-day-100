@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"net"
 	"net/http"
 	"time"
 
@@ -31,7 +32,7 @@ func main() {
 	mux.HandleFunc("PUT /api/v1/users/{userID}/modules/ibadah", ibadahHandler.SetUserFlag)
 
 	server := &http.Server{
-		Addr:              ":" + cfg.Port,
+		Addr:              net.JoinHostPort(cfg.Host, cfg.Port),
 		Handler:           mux,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
