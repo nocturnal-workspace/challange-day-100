@@ -1,2 +1,48 @@
-# challange-day-100
-Modular lifestyle and fitness tracker scaffold with Go API and Flutter app
+# Challenge Day 100
+
+Scaffolding for a modular, offline-first lifestyle and fitness tracker. The
+universal fitness core is separate from the optional ibadah module.
+
+## Structure
+
+```text
+backend/
+  cmd/api/                  REST API entry point
+  internal/core/fitness/    Fitness domain, service, repository, handler
+  internal/core/recovery/   Deload scheduling
+  internal/modules/ibadah/  Per-user optional module flag
+  pkg/config/               Environment configuration
+  pkg/response/             JSON response helpers
+mobile/
+  lib/core/                 Theme, API client, calories, local store
+  lib/features/fitness/     Fitness summary
+  lib/features/challenges/  Daily binary checklist
+  lib/features/share_card/  Private-by-default achievement card
+  lib/modules/ibadah/       Optional module UI
+```
+
+## Run locally
+
+Backend (Go 1.27+):
+
+```sh
+cd backend
+go run ./cmd/api/main.go
+```
+
+The API listens on `:8080` by default. Set `PORT` to change it, or set
+`IBADAH_ENABLED=true` to enable the optional module by default for users without
+an explicit per-user setting. Check `GET /api/v1/health` and
+`GET /api/v1/logs/daily?user_id=demo`.
+
+Mobile (Flutter stable):
+
+```sh
+cd mobile
+flutter pub get
+flutter run
+```
+
+The mobile app currently uses an in-memory local store as the offline-first
+integration point; replace it with a durable store when selecting persistence
+requirements.
